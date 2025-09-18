@@ -1,0 +1,61 @@
+group 'Reto de Automatizacion'
+version '1.0'
+apply plugin: 'groovy'
+apply plugin: 'java'
+apply plugin: 'eclipse'
+apply plugin: 'application'
+apply plugin: 'java-library'
+apply plugin: 'jacoco'
+apply plugin: 'maven-publish'
+apply plugin: "net.serenity-bdd.serenity-gradle-plugin"
+
+compileJava.options.encoding = "UTF-8"
+compileTestJava.options.encoding = "UTF-8"
+def versionSerenity='3.7.1'
+def versionCucumber='7.6.0'
+repositories {
+    mavenCentral()
+}
+
+buildscript {
+    repositories {
+        maven {
+            url "https://plugins.gradle.org/m2/"
+        }
+    }
+    dependencies {
+        classpath "net.serenity-bdd:serenity-gradle-plugin:3.3.2"
+    }
+}
+
+dependencies {
+    //DEPENDENCIAS DE SERENITY - TECNOLOGIAS WEB
+    implementation 'net.serenity-bdd:serenity-cucumber:3.3.2'
+    implementation group: 'io.cucumber', name: 'datatable', version: "${versionCucumber}"
+    implementation 'org.junit.jupiter:junit-jupiter:5.8.1'
+    testImplementation group: 'io.cucumber', name: 'cucumber-junit', version: "${versionCucumber}"
+    implementation group: 'net.serenity-bdd', name: 'serenity-screenplay', version: "${versionSerenity}"
+    implementation group: 'net.serenity-bdd', name: 'serenity-screenplay-webdriver', version: "${versionSerenity}"
+    implementation group: 'net.serenity-bdd', name: 'serenity-junit', version: "${versionSerenity}"
+    implementation group: 'net.serenity-bdd', name: 'serenity-core', version: "${versionSerenity}"
+    implementation group: 'net.serenity-bdd', name: 'serenity-report-resources', version: '4.1.14'
+    testImplementation group: 'org.junit.jupiter', name: 'junit-jupiter-api', version: '5.8.2'
+
+    compileOnly 'org.projectlombok:lombok:1.18.24'
+    annotationProcessor 'org.projectlombok:lombok:1.18.24'
+    implementation 'io.github.bonigarcia:webdrivermanager:5.6.4'
+    implementation group: 'org.slf4j', name: 'slf4j-api', version: '2.0.0-alpha5'
+    implementation group: 'org.slf4j', name: 'slf4j-simple', version: '2.0.0-alpha5'
+
+}
+
+test {
+    useJUnit {
+        include "**/*";
+        gradle.startParameter.continueOnFailure = true
+        testLogging.showStandardStreams = true
+        systemProperties System.getProperties()
+        systemProperty "cucumber.filter.tags", System.getProperty("cucumber.filter.tags")
+    }
+
+}

@@ -1,0 +1,177 @@
+{
+	"info": {
+		"_postman_id": "6cfaa11d-91e7-486b-8441-e0a256235914",
+		"name": "Your Store",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "48206033",
+		"_collection_link": "https://icombita-5588240.postman.co/workspace/LissLiquitty's-Workspace~4b0b2541-ca1c-490d-83f4-09e8d2592f52/collection/48206033-6cfaa11d-91e7-486b-8441-e0a256235914?action=share&source=collection_link&creator=48206033"
+	},
+	"item": [
+		{
+			"name": "Consulta electronics",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"let response = pm.response.json();\r",
+							"let productId = response[2].id;\r",
+							"pm.environment.set(\"productId\", productId);"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/products/category/electronics",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"products",
+						"category",
+						"electronics"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Consulta SanDisk SSD PLUS",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/products/{{productId}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"products",
+						"{{productId}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Crear Producto",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"let product = pm.response.json();\r",
+							"pm.environment.set(\"newProductId\", product.id);"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"title\": \"PlayStation 5\",\r\n  \"price\": 28309,\r\n  \"description\": \"Consola PS5 Slim Digital | Edición limitada de 30° Aniversario | 1 TB Almacenamiento | Incluye 1 DualSense 30° Aniversario\",\r\n  \"category\": \"electronics\",\r\n  \"image\": \"https://cadenamulti.co/cdn/shop/files/Disenosintitulo-2024-04-06T115104.449.png?v=1712422312&width=800\"\r\n} \r\n\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/products",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"products"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Actualizar Imagen",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"image\": \"https://http2.mlstatic.com/D_NQ_NP_2X_749027-MLA81261842068_122024-F.webp\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/products/{{newProductId}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"products",
+						"{{newProductId}}"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": ""
+		},
+		{
+			"key": "productId",
+			"value": ""
+		},
+		{
+			"key": "newProductId",
+			"value": "",
+			"type": "default"
+		}
+	]
+}
